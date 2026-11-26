@@ -1,144 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6FA">
+    android:background="#F1F4F8">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp"
-        android:gravity="center_horizontal">
+        android:padding="18dp">
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CASILLERO INTELIGENTE"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#17324D"
+            android:gravity="center"
+            android:padding="12dp"/>
+
+        <!-- AUTENTICACION -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Acceso de usuario"
+                android:textStyle="bold"
+                android:textSize="18sp"/>
+
+            <EditText
+                android:id="@+id/editTextCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Correo electrónico"
+                android:inputType="textEmailAddress"/>
+
+            <EditText
+                android:id="@+id/editTextPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Contraseña"
+                android:inputType="textPassword"/>
+
+            <Button
+                android:id="@+id/btnRegistrar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Registrarse"/>
+
+            <Button
+                android:id="@+id/btnIniciarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Iniciar sesión"/>
+
+            <Button
+                android:id="@+id/btnCerrarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cerrar sesión"/>
+
+            <TextView
+                android:id="@+id/textViewEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sin autenticar"
+                android:gravity="center"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- INICIO -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Casillero Inteligente IoT"
-            android:textSize="20sp"
+            android:text="PANEL PRINCIPAL"
             android:textStyle="bold"
-            android:textColor="#2C3E50"
-            android:layout_marginBottom="16dp"/>
-
-        <!-- SECCIÓN DE AUTENTICACIÓN -->
-        <EditText
-            android:id="@+id/editTextCorreo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Correo electrónico"
-            android:inputType="textEmailAddress"
-            android:minHeight="48dp"
-            android:layout_marginBottom="8dp"/>
-
-        <EditText
-            android:id="@+id/editTextPassword"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Contraseña"
-            android:inputType="textPassword"
-            android:minHeight="48dp"
-            android:layout_marginBottom="12dp"/>
+            android:textSize="20sp"
+            android:textColor="#17324D"
+            android:paddingTop="20dp"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:layout_marginBottom="8dp">
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:id="@+id/tvEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ESTADO: CERRADO"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#219653"
+                android:gravity="center"
+                android:padding="12dp"/>
 
             <Button
-                android:id="@+id/btnRegistrar"
-                android:layout_width="wrap_content"
+                android:id="@+id/btnAbrir"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Registrarse"
-                android:layout_marginRight="8dp"
-                android:backgroundTint="#8E44AD"/>
+                android:text="Abrir / Cerrar casillero"/>
 
             <Button
-                android:id="@+id/btnIniciarSesion"
-                android:layout_width="wrap_content"
+                android:id="@+id/btnGuardarDato"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Iniciar Sesión"
-                android:backgroundTint="#2980B9"/>
+                android:text="Sincronizar estado"/>
+
+            <TextView
+                android:id="@+id/textViewDato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Firebase: esperando datos"
+                android:padding="10dp"/>
         </LinearLayout>
 
-        <!-- NUEVO: Botón de Cerrar Sesión -->
-        <Button
-            android:id="@+id/btnCerrarSesion"
+        <!-- SENSORES -->
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cerrar Sesión"
-            android:backgroundTint="#7F8C8D"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="8dp"/>
-
-        <TextView
-            android:id="@+id/textViewEstado"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Estado de sesión: Sin autenticar"
-            android:textSize="13sp"
-            android:gravity="center"
-            android:textColor="#7F8C8D"
-            android:layout_marginBottom="16dp"/>
-
-        <!-- ESTADO DEL CASILLERO -->
-        <TextView
-            android:id="@+id/tvEstado"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="ESTADO: CERRADO (Seguro)"
-            android:textSize="16sp"
+            android:text="SENSORES"
             android:textStyle="bold"
-            android:textColor="#27AE60"
-            android:layout_marginBottom="16dp"/>
+            android:textSize="20sp"
+            android:textColor="#17324D"
+            android:paddingTop="20dp"/>
 
-        <!-- BOTÓN DE CONTROL (Abre y Cierra) -->
-        <Button
-            android:id="@+id/btnAbrir"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Abrir Casillero"
-            android:backgroundTint="#E74C3C"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="8dp"/>
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginTop="8dp">
 
-        <!-- SECCIÓN DE DATOS EN LA NUBE -->
-        <Button
-            android:id="@+id/btnGuardarDato"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Sincronizar Estado en la Nube"
-            android:backgroundTint="#16A085"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="8dp"/>
+            <Switch
+                android:id="@+id/switchPuerta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sensor magnético KY-021"
+                android:checked="true"/>
 
-        <TextView
-            android:id="@+id/textViewDato"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Nube: Sin datos sincronizados"
-            android:textSize="13sp"
-            android:gravity="center"
-            android:padding="8dp"
-            android:background="#EAECEE"
-            android:layout_marginBottom="16dp"/>
+            <Switch
+                android:id="@+id/switchLuz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fotoresistencia KY-018"
+                android:checked="true"/>
 
-        <!-- LOG DE ACTIVIDAD -->
+            <TextView
+                android:id="@+id/tvLecturaLuz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Iluminación: sin lectura"
+                android:padding="10dp"/>
+        </LinearLayout>
+
+        <!-- ACTUADORES -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Registro de Actividad"
+            android:text="ACTUADORES"
             android:textStyle="bold"
-            android:layout_marginBottom="4dp"/>
+            android:textSize="20sp"
+            android:textColor="#17324D"
+            android:paddingTop="20dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginTop="8dp">
+
+            <Switch
+                android:id="@+id/switchAutomatico"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Modo automático"
+                android:checked="true"/>
+
+            <Button
+                android:id="@+id/btnLedRojo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Encender LED rojo"/>
+
+            <Button
+                android:id="@+id/btnLedVerde"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Encender LED verde"/>
+        </LinearLayout>
+
+        <!-- CONFIGURACION -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CONFIGURACIÓN"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:textColor="#17324D"
+            android:paddingTop="20dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Umbral de iluminación"/>
+
+            <SeekBar
+                android:id="@+id/seekUmbral"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="4095"
+                android:progress="2000"/>
+
+            <TextView
+                android:id="@+id/tvUmbral"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Umbral actual: 2000"/>
+        </LinearLayout>
+
+        <!-- HISTORIAL -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HISTORIAL DE ACTIVIDAD"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:textColor="#17324D"
+            android:paddingTop="20dp"/>
 
         <TextView
             android:id="@+id/tvLog"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="180dp"
             android:background="#FFFFFF"
-            android:padding="8dp"
-            android:text="• Sistema iniciado correctamente\n"
-            android:textSize="12sp"
+            android:padding="12dp"
+            android:text="Sistema iniciado correctamente"
             android:textColor="#333333"/>
 
     </LinearLayout>
